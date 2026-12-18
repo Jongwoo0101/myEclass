@@ -8,8 +8,8 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Java-21-1F5FBF?style=flat-square" alt="Java 21">
   <img src="https://img.shields.io/badge/JavaFX-21-1F5FBF?style=flat-square" alt="JavaFX 21">
-  <img src="https://img.shields.io/badge/macOS-앱_설치_지원-16181D?style=flat-square&logo=apple&logoColor=white" alt="macOS 앱 설치 지원">
-  <a href="https://github.com/Jongwoo0101/myEclass/commits/main"><img src="https://img.shields.io/github/last-commit/Jongwoo0101/myEclass?style=flat-square&label=최근%20커밋&color=E8A35C" alt="최근 커밋"></a>
+  <img src="https://img.shields.io/badge/macOS-%EC%95%B1%20%EC%84%A4%EC%B9%98%20%EC%A7%80%EC%9B%90-1F5FBF?style=flat-square&logo=apple&logoColor=white" alt="macOS 앱 설치 지원">
+  <img src="https://img.shields.io/badge/AI_%EC%9A%94%EC%95%BD-Groq-C2703D?style=flat-square" alt="AI 요약 Groq">
 </p>
 
 <p align="center">
