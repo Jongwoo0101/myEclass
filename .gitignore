@@ -1,0 +1,15 @@
+.gradle/
+build/
+out/
+bin/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# 비밀값과 개인 데이터는 절대 커밋하지 않는다
+.env
+*.local.properties
+/data/
+# 개인정보를 지우기 전의 원본 HTML 보관 위치
+/fixtures-raw/
