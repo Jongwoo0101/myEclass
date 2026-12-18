@@ -1,0 +1,49 @@
+<html><body><script>
+$.ajax({
+url: "/ilos/co/efile_list.acl",
+type: "POST",
+data: { 
+ud : "0000000000",
+ky : "A20260TEST00101",
+pf_st_flag : "2",
+CONTENT_SEQ : "ASSIGNFILE001",
+encoding : "utf-8"
+},
+async: false,
+success: function(html){
+$("#tbody_file").append(html);
+},
+error : ajaxErrorMsg
+});
+$.ajax({
+url: "/ilos/co/efile_list.acl",
+type: "POST",
+data: { 
+ud : "0000000000",
+ky : "A20260TEST00101",
+pf_st_flag : "2",
+CONTENT_SEQ : "MYSUBMISSION2",
+TURNITIN_SEQ : "",
+encoding : "utf-8"
+},
+async: false,
+success: function(html){
+$("#tbody_file2").append(html);
+},
+error : ajaxErrorMsg
+});
+</script>
+<table class="bbsview" border="1"><caption>과제물 내용 상세보기</caption><tbody>
+<tr><th scope="row">제목</th><td class="first impt-wrap">스레드 보고서<div class="impt impt_off"></div></td></tr>
+<tr><th scope="row">제출방식</th><td>온라인</td></tr>
+<tr><th scope="row">게시일</th><td>2026.12.01 오전 9:44</td></tr>
+<tr><th scope="row">마감일</th><td> 2026.12.18 오후 6:00 </td></tr>
+<tr><th scope="row">배점</th><td>10</td></tr>
+<tr><th scope="row">지각제출</th><td>허용 ( 마감일 : 2026.12.20 오후 11:59 )</td></tr>
+<tr><th scope="row">점수공개</th><td><div>미공개</div></td></tr>
+<tr><td class="textviewer" colspan="2">
+<div><p>&nbsp;</p><p>스레드 풀을&nbsp;구현하세요.</p><ul><li>보고서 PDF</li><li>소스 코드 ZIP</li></ul><p>문의는<br>게시판으로</p></div>
+<div id="tbody_file"></div>
+</td></tr></tbody></table>
+<table class="bbswrite"><tbody><tr><td class="textviewer"><div>내가 낸 글</div></td></tr></tbody></table>
+</body></html>

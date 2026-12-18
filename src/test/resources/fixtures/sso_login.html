@@ -1,0 +1,15 @@
+<html><body>
+<form id="loginForm" method="post"><input type="text" name="internalId"><input type="password" name="internalPw">
+<input type="text" name="externalId"><input type="password" name="externalPw"><input type="hidden" name="gubun" id="gubun"></form>
+<form id="certForm" method="post" action="/sso/cert_login_proc.jsp?returnurl=https://eclass.tukorea.ac.kr/ilos/sso/index.jsp"><input type="hidden" name="reqSecData"></form>
+<script>
+function encryptData(text, timestamp) {
+  const keyHex = "00112233445566778899AABBCCDDEEFF";
+}
+$('#internalLogin').click(function(){
+  if(id == null || id == ''){ alert('id를 입력해주세요'); return; }
+  $("#gubun").val('inter');
+  f.attr('action','./login_proc.jsp?returnurl=https://eclass.tukorea.ac.kr/ilos/sso/index.jsp');
+  f.submit();
+});
+</script></body></html>
