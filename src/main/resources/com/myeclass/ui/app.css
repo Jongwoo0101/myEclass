@@ -1,0 +1,259 @@
+/*
+ * 배치와 글자 크기. 색은 theme-*.css의 이름만 쓴다.
+ * 글자는 em으로 적어 '글자 크게'가 화면 전체에 적용되게 한다. 기본 13px이고 가장 작은 글자도 11px 안팎이다.
+ * 큰 글자일수록 굵게, 작은 글자일수록 색으로 힘을 뺀다.
+ */
+.root {
+    /* 한글과 영문의 굵기가 어긋나지 않게 macOS 한글 시스템 글꼴을 직접 지정한다. 없으면 기본 글꼴이 쓰인다. */
+    -fx-font-family: "Apple SD Gothic Neo";
+    -fx-font-size: 13px;
+    -fx-base: -surface;
+    -fx-background: -bg;
+    -fx-control-inner-background: -surface;
+    -fx-text-background-color: -text;
+    -fx-text-base-color: -text;
+    -fx-text-inner-color: -text;
+    -fx-accent: -accent;
+    -fx-focus-color: -accent;
+    -fx-faint-focus-color: transparent;
+    -fx-background-color: -bg;
+}
+
+.label { -fx-text-fill: -text; }
+.secondary { -fx-text-fill: -text-2; }
+.hint { -fx-text-fill: -text-2; -fx-font-size: 0.9em; }
+.error-text { -fx-text-fill: -urgent; }
+.page-title { -fx-font-size: 2em; -fx-font-weight: bold; }
+.panel-title { -fx-font-size: 1.2em; -fx-font-weight: bold; }
+.icon-line { -fx-fill: transparent; -fx-stroke: -icon; -fx-stroke-width: 1.8; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
+.root { -icon: -text-2; }
+
+/* 마감 긴급도. 빨강은 오늘과 지난 마감에만 쓴다 */
+.due-urgent { -due: -urgent; }
+.due-soon { -due: -soon; }
+.due-normal { -due: -text-2; }
+.due-done { -due: -done; }
+
+/* 과목 색. 색이 나오는 곳에는 과목 이름도 함께 나온다 */
+.course-0 { -course: -c0; -course-bg: -c0-bg; }
+.course-1 { -course: -c1; -course-bg: -c1-bg; }
+.course-2 { -course: -c2; -course-bg: -c2-bg; }
+.course-3 { -course: -c3; -course-bg: -c3-bg; }
+.course-4 { -course: -c4; -course-bg: -c4-bg; }
+.course-5 { -course: -c5; -course-bg: -c5-bg; }
+.course-6 { -course: -c6; -course-bg: -c6-bg; }
+.course-7 { -course: -c7; -course-bg: -c7-bg; }
+.course-mine { -course: -text; -course-bg: -hover; }
+.course-none { -course: -text-2; -course-bg: -hover; }
+
+/* 버튼. 초점 테두리는 Tab이나 방향키로 움직일 때만 보인다(Theme 참고) */
+.button {
+    -fx-background-color: -line, -surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 9, 8;
+    -fx-text-fill: -text;
+    -fx-padding: 6 14 6 14;
+    -fx-min-height: 30px;
+}
+.button:hover { -fx-background-color: -field-line, -hover; }
+.button:pressed { -fx-scale-x: 0.97; -fx-scale-y: 0.97; }
+.root:keyboard .button:focused { -fx-background-color: -accent, -surface; -fx-background-insets: -1, 1; -fx-background-radius: 10, 8; }
+.button:disabled { -fx-opacity: 0.5; }
+.button.primary { -fx-background-color: -accent; -fx-background-insets: 0; -fx-background-radius: 9; -fx-text-fill: -on-accent; -fx-font-weight: bold; }
+.button.primary:hover { -fx-background-color: derive(-accent, -8%); }
+.root:keyboard .button.primary:focused { -fx-background-color: -accent, -surface, -accent; -fx-background-insets: -4, -2, 0; -fx-background-radius: 13, 11, 9; }
+.button.icon-button { -fx-background-color: transparent; -fx-background-insets: 0; -fx-background-radius: 8; -fx-padding: 5; -fx-min-width: 30px; }
+.button.icon-button:hover { -fx-background-color: -hover; }
+.root:keyboard .button.icon-button:focused { -fx-background-color: -accent, -bg; -fx-background-insets: 0, 2; -fx-background-radius: 8, 6; }
+.button.pill { -fx-background-radius: 15, 14; -fx-padding: 5 13 5 13; }
+.root:keyboard .button.pill:focused { -fx-background-radius: 16, 14; }
+
+/* 입력 */
+.text-input {
+    -fx-background-color: -field-line, -surface;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 9, 8;
+    -fx-padding: 7 10 7 10;
+    -fx-text-fill: -text;
+    -fx-prompt-text-fill: -text-2;
+    -fx-highlight-fill: -accent;
+    -fx-highlight-text-fill: -on-accent;
+}
+.text-input:focused { -fx-background-color: -accent, -surface; -fx-background-insets: -1, 1; -fx-background-radius: 10, 8; -fx-prompt-text-fill: -text-2; }
+.text-area { -fx-padding: 2; }
+.text-area > .scroll-pane > .viewport, .text-area .content { -fx-background-color: transparent; }
+.title-input { -fx-font-size: 1.4em; -fx-font-weight: bold; }
+.field-label { -fx-font-weight: bold; }
+
+.check-box { -fx-text-fill: -text; -fx-label-padding: 0 0 0 8; }
+.check-box > .box { -fx-background-color: -field-line, -surface; -fx-background-insets: 0, 1.5; -fx-background-radius: 5, 4; }
+.root:keyboard .check-box:focused > .box { -fx-background-color: -accent, -surface; -fx-background-insets: -2, 1; }
+.check-box:selected > .box { -fx-background-color: -accent; -fx-background-insets: 0; -fx-background-radius: 5; }
+.root:keyboard .check-box:selected:focused > .box { -fx-background-color: -accent, -surface, -accent; -fx-background-insets: -4, -2, 0; -fx-background-radius: 8, 6, 5; }
+.check-box:selected > .box > .mark { -fx-background-color: -on-accent; }
+
+/* 스크롤 */
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: transparent; -fx-background-insets: 0; -fx-padding: 0; }
+.scroll-bar { -fx-background-color: transparent; -fx-padding: 2; }
+.scroll-bar > .track { -fx-background-color: transparent; }
+.scroll-bar > .thumb { -fx-background-color: -field-line; -fx-background-insets: 0; -fx-background-radius: 4; -fx-opacity: 0.6; }
+.scroll-bar > .thumb:hover, .scroll-bar > .thumb:pressed { -fx-opacity: 1; }
+.scroll-bar:vertical { -fx-pref-width: 10px; }
+.scroll-bar > .increment-button, .scroll-bar > .decrement-button { -fx-padding: 0; -fx-background-color: transparent; }
+.scroll-bar > .increment-button > .increment-arrow, .scroll-bar > .decrement-button > .decrement-arrow { -fx-padding: 0; -fx-shape: null; }
+
+/* 로그인 */
+.login { -fx-padding: 24; }
+.login-card { -fx-background-color: -surface; -fx-background-radius: 22; -fx-padding: 30 32 26 32; -fx-effect: dropshadow(gaussian, -shadow, 44, 0.1, 0, 14); }
+.login-title { -fx-font-size: 2.3em; -fx-font-weight: bold; }
+.login-card .text-input { -fx-padding: 10 12 10 12; }
+.login-card .button.primary { -fx-padding: 10 14 10 14; }
+
+/* 사이드바 */
+.sidebar { -fx-background-color: -sidebar-bg; -fx-border-color: transparent -line transparent transparent; }
+.sidebar-top { -fx-padding: 14 12 10 12; }
+.search-input { -fx-padding: 6 10 6 30; -fx-background-color: -line, -surface; }
+.search-icon { -fx-translate-x: 9; }
+.button.add-button { -fx-background-color: -accent; -fx-background-radius: 9; -icon: -on-accent; -fx-min-width: 32px; -fx-min-height: 32px; }
+.button.add-button:hover { -fx-background-color: derive(-accent, -8%); }
+.root:keyboard .button.add-button:focused { -fx-background-color: -accent, -sidebar-bg, -accent; -fx-background-insets: -3, -1, 1; -fx-background-radius: 11, 9, 8; }
+.sidebar-list { -fx-padding: 2 10 12 10; }
+.sidebar-heading { -fx-font-size: 0.88em; -fx-font-weight: bold; -fx-text-fill: -text-2; -fx-padding: 18 0 5 10; }
+.sidebar-highlight { -fx-background-color: -accent; -fx-background-radius: 9; }
+.button.sidebar-row { -fx-background-color: transparent; -fx-background-insets: 0; -fx-background-radius: 9; -fx-padding: 6 10 6 10; -fx-min-height: 32px; -fx-alignment: center-left; }
+.button.sidebar-row:hover { -fx-background-color: derive(-sidebar-bg, -4%); }
+.button.sidebar-row:selected, .button.sidebar-row:selected:hover { -fx-background-color: transparent; -icon: -on-accent; }
+.button.sidebar-row:selected .label { -fx-text-fill: -on-accent; -fx-font-weight: bold; }
+.button.sidebar-row:selected .course-dot { -course: -on-accent; }
+.root:keyboard .button.sidebar-row:focused { -fx-background-color: -accent, -sidebar-bg; -fx-background-insets: 0, 2; -fx-background-radius: 9, 7; }
+.root:keyboard .button.sidebar-row:selected:focused { -fx-background-color: -on-accent, -accent; -fx-background-insets: 2, 3.5; -fx-background-radius: 7, 6; }
+.sidebar-count { -fx-text-fill: -text-2; }
+.button.sidebar-toggle { -fx-background-color: transparent; -fx-background-insets: 0; -fx-font-size: 0.88em; -fx-font-weight: bold; -fx-text-fill: -text-2; -fx-padding: 14 10 5 8; -fx-graphic-text-gap: 5; -fx-min-height: 24px; }
+.button.sidebar-toggle:hover { -fx-text-fill: -text; }
+.root:keyboard .button.sidebar-toggle:focused { -fx-text-fill: -accent; -icon: -accent; -fx-underline: true; }
+.sidebar-bottom { -fx-padding: 8 10 10 18; -fx-border-color: -line transparent transparent transparent; }
+.sync-status { -fx-font-size: 0.9em; -fx-text-fill: -text-2; }
+.course-dot { -fx-background-color: -course; -fx-background-radius: 5; -fx-min-width: 10px; -fx-max-width: 10px; -fx-min-height: 10px; -fx-max-height: 10px; }
+.course-dot-large { -fx-background-color: -course; -fx-background-radius: 8; -fx-min-width: 16px; -fx-max-width: 16px; -fx-min-height: 16px; -fx-max-height: 16px; }
+
+/* 화면 공통 */
+.page-content { -fx-padding: 20 24 60 24; -fx-spacing: 18; }
+.page-content.below-header { -fx-padding: 6 24 60 24; }
+.page-header { -fx-padding: 22 24 12 24; }
+.banner { -fx-background-color: -banner-bg; -fx-padding: 10 24 10 24; }
+.empty { -fx-padding: 60 0 60 0; }
+.empty-title { -fx-font-size: 1.15em; -fx-text-fill: -text-2; }
+
+/* 오늘의 하늘. 글자는 어느 시각에도 짙은 쪽 하늘에 놓인다 */
+.hero { -fx-effect: dropshadow(gaussian, -shadow, 26, 0.1, 0, 8); }
+.hero .label { -fx-text-fill: white; }
+.hero-date { -fx-font-weight: bold; }
+.hero-headline { -fx-font-size: 2.6em; -fx-font-weight: bold; }
+.hero-detail { -fx-font-size: 1.08em; }
+.hero-digit { -fx-font-size: 3.2em; -fx-font-weight: bold; -fx-alignment: center; }
+.button.hero-pin { -fx-background-color: white; -fx-background-insets: 0; -fx-background-radius: 14; -fx-text-fill: #16181D; -fx-font-weight: bold; -fx-padding: 4 11 4 11; -fx-min-height: 26px; }
+.button.hero-pin:hover { -fx-background-color: #E4E9F5; }
+.root:keyboard .button.hero-pin:focused { -fx-background-color: white, #16181D, white; -fx-background-insets: -3, -1.5, 0; -fx-background-radius: 17, 16, 14; }
+
+/* 2주 마감 띠 */
+.strip { -fx-background-color: -surface; -fx-background-radius: 16; -fx-padding: 8 10 10 10; }
+.button.strip-cell { -fx-background-color: transparent; -fx-background-insets: 0 1 0 1; -fx-background-radius: 10; -fx-padding: 6 0 6 0; }
+.button.strip-cell:hover { -fx-background-color: -hover; }
+.root:keyboard .button.strip-cell:focused { -fx-background-color: -accent, -surface; -fx-background-insets: 0 1 0 1, 2 3 2 3; -fx-background-radius: 10, 8; }
+.strip-bars { -fx-min-height: 46px; -fx-padding: 0 0 5 0; }
+.strip-bar { -fx-background-color: -course; -fx-background-radius: 3; -fx-min-height: 6px; -fx-max-height: 6px; -fx-max-width: 30px; }
+.strip-empty { -fx-background-color: -line; -fx-background-radius: 1.5; -fx-min-height: 3px; -fx-max-height: 3px; -fx-max-width: 8px; }
+.strip-weekday { -fx-font-size: 0.88em; -fx-text-fill: -text-2; }
+.strip-date { -fx-font-size: 1.15em; -fx-font-weight: bold; }
+.strip-date.weekend { -fx-text-fill: -text-2; }
+.today .strip-weekday { -fx-font-weight: bold; -fx-text-fill: -accent; }
+.today .strip-date { -fx-text-fill: -accent; }
+
+/* 목록 */
+.row-groups { -fx-spacing: 20; }
+.group-title { -fx-font-weight: bold; -fx-text-fill: -text-2; -fx-padding: 0 0 0 6; }
+.row-card { -fx-background-color: -surface; -fx-background-radius: 16; -fx-padding: 5; }
+.item-row { -fx-padding: 9 14 9 10; -fx-spacing: 12; -fx-background-radius: 11; -fx-background-color: transparent; }
+.item-row:hover { -fx-background-color: -hover; }
+.item-row:pressed { -fx-scale-x: 0.99; -fx-scale-y: 0.98; }
+.item-row:current { -fx-background-color: -current; }
+.root:keyboard .item-row:focused { -fx-background-color: -accent, -surface; -fx-background-insets: 0, 2; -fx-background-radius: 11, 9; }
+.root:keyboard .item-row:current:focused { -fx-background-color: -accent, -current; }
+.item-row.completed { -fx-opacity: 0.85; }
+.kind-tile { -fx-background-color: -course-bg; -fx-background-radius: 10; -fx-min-width: 34px; -fx-min-height: 34px; -fx-max-width: 34px; -fx-max-height: 34px; -icon: -course; }
+.row-title { -fx-font-size: 1.08em; -fx-font-weight: bold; }
+.row-meta { -fx-font-size: 0.93em; -fx-text-fill: -text-2; }
+.row-badge { -fx-font-weight: bold; -fx-text-fill: -due; -fx-padding: 4 10 4 10; -fx-background-radius: 12; }
+.row-badge.due-urgent { -fx-background-color: -urgent-bg; }
+
+.button.check-circle { -fx-background-color: transparent; -fx-background-insets: 0; -fx-background-radius: 17; -fx-padding: 0; -fx-min-width: 34px; -fx-min-height: 34px; -fx-max-width: 34px; -fx-max-height: 34px; }
+.button.check-circle:hover { -fx-background-color: -hover; }
+.root:keyboard .button.check-circle:focused { -fx-background-color: -accent, -surface; -fx-background-insets: 0, 2; -fx-background-radius: 17, 15; }
+.check-ring { -fx-fill: transparent; -fx-stroke: -course; -fx-stroke-width: 1.8; }
+.check-disc { -fx-fill: -done; }
+.check-mark { -fx-fill: transparent; -fx-stroke: -surface; -fx-stroke-width: 2.2; -fx-stroke-line-cap: round; -fx-stroke-line-join: round; }
+
+.segmented { -fx-background-color: -sidebar-bg; -fx-background-radius: 11; }
+.segmented-thumb { -fx-background-color: -thumb; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, -shadow, 6, 0, 0, 1); }
+.button.segment { -fx-background-color: transparent; -fx-background-insets: 0; -fx-background-radius: 8; -fx-text-fill: -text-2; -fx-padding: 5 16 5 16; -fx-min-height: 28px; }
+.button.segment:hover { -fx-text-fill: -text; }
+.button.segment:selected { -fx-text-fill: -text; -fx-font-weight: bold; }
+.root:keyboard .button.segment:focused { -fx-background-color: -accent, -surface; -fx-background-insets: 0, 2; -fx-background-radius: 8, 6; }
+
+/* 캘린더 */
+.calendar-body { -fx-padding: 0 24 24 24; }
+.month-card { -fx-background-color: -surface; -fx-background-radius: 18; -fx-padding: 10; }
+.root:keyboard .month-card:focused { -fx-background-color: -accent, -surface; -fx-background-insets: -2, 0; -fx-background-radius: 20, 18; }
+.weekday-row { -fx-padding: 2 0 6 0; }
+.weekday-name { -fx-font-size: 0.9em; -fx-text-fill: -text-2; -fx-padding: 0 0 0 11; }
+.day-cell { -fx-padding: 5; -fx-spacing: 3; -fx-border-color: -line transparent transparent transparent; -fx-background-color: transparent; -fx-background-insets: 2; -fx-background-radius: 10; }
+.day-cell:hover { -fx-background-color: -hover; }
+.day-cell:selected { -fx-background-color: -current; }
+.day-cell:drop { -fx-background-color: -accent, -current; -fx-background-insets: 1, 3; -fx-background-radius: 11, 9; }
+.day-circle { -fx-background-radius: 13; -fx-min-width: 26px; -fx-min-height: 26px; -fx-max-height: 26px; -fx-padding: 0 4 0 4; }
+.day-number { -fx-font-weight: bold; }
+.weekend .day-number { -fx-text-fill: -text-2; }
+.other-month .day-number { -fx-text-fill: -text-2; -fx-font-weight: normal; }
+.other-month .chip { -fx-opacity: 0.7; }
+.day-cell.today .day-circle { -fx-background-color: -accent; }
+.day-cell.today .day-number { -fx-text-fill: -on-accent; }
+.chip { -fx-background-color: -course-bg; -fx-background-radius: 2 6 6 2; -fx-border-color: transparent transparent transparent -course; -fx-border-width: 0 0 0 3; -fx-text-overrun: clip; -fx-text-fill: -course; -fx-font-size: 0.88em; -fx-font-weight: bold; -fx-padding: 0 4 0 5; }
+/* 내 할 일은 옮길 수 있어서 색을 채우지 않고 테두리로 띄운다 */
+.chip.personal { -fx-background-color: -field-line, -surface; -fx-background-insets: 0, 1; -fx-background-radius: 6, 5; -fx-border-color: transparent; -fx-border-width: 0; -fx-padding: 0 4 0 6; }
+.chip.completed { -fx-opacity: 0.85; -fx-font-weight: normal; }
+.chip.lifted { -fx-opacity: 1; -fx-font-size: 11.5px; -fx-scale-x: 1.04; -fx-scale-y: 1.04; -fx-effect: dropshadow(gaussian, -shadow, 16, 0.15, 0, 6); }
+.day-more { -fx-font-size: 0.85em; -fx-text-fill: -text-2; -fx-padding: 0 0 0 8; }
+.day-panel { -fx-padding: 4 0 0 22; }
+.day-panel .item-row { -fx-padding: 8 8 8 4; -fx-spacing: 9; }
+
+/* 상세 */
+.inspector { -fx-background-color: -surface; -fx-border-color: transparent transparent transparent -line; }
+.inspector-bar { -fx-padding: 12 14 0 14; }
+.inspector-content { -fx-padding: 4 26 40 26; -fx-spacing: 20; }
+.detail-title { -fx-font-size: 1.6em; -fx-font-weight: bold; }
+.detail-due { -fx-text-fill: -due; -fx-font-weight: bold; }
+.section { -fx-border-color: -line transparent transparent transparent; -fx-padding: 18 0 0 0; }
+.section-title { -fx-font-size: 1.15em; -fx-font-weight: bold; }
+.block-title { -fx-font-weight: bold; }
+.body-text { -fx-line-spacing: 4; }
+.token { -fx-background-color: -hover; -fx-background-radius: 8; -fx-padding: 4 9 4 9; }
+.course-token { -fx-background-color: -course-bg; -fx-text-fill: -course; -fx-font-weight: bold; }
+
+/* 빠른 등록과 알림 */
+.scrim { -fx-background-color: -scrim; }
+.quick-panel { -fx-background-color: -surface; -fx-background-radius: 20; -fx-padding: 18; -fx-effect: dropshadow(gaussian, -shadow, 50, 0.15, 0, 18); }
+.quick-input { -fx-font-size: 1.5em; -fx-background-color: transparent; -fx-padding: 4 4 8 4; }
+.quick-input:focused { -fx-background-color: transparent; }
+.quick-title { -fx-font-weight: bold; }
+.toast { -fx-background-color: #262A35; -fx-background-radius: 18; -fx-padding: 6 8 6 18; -fx-spacing: 10; -fx-min-height: 40px; -fx-effect: dropshadow(gaussian, -shadow, 24, 0.1, 0, 8); }
+.toast-text { -fx-text-fill: #FFFFFF; -fx-padding: 4 8 4 0; }
+.button.toast-button { -fx-background-color: #3B4150; -fx-background-insets: 0; -fx-background-radius: 13; -fx-text-fill: #CFE0FF; -fx-font-weight: bold; -fx-padding: 4 12 4 12; -fx-min-height: 28px; }
+.button.toast-button:hover { -fx-background-color: #4A5164; }
+.root:keyboard .button.toast-button:focused { -fx-background-color: #CFE0FF, #3B4150; -fx-background-insets: 0, 2; -fx-background-radius: 13, 11; }
+
+/* 메뉴와 도움말(macOS에서는 시스템 메뉴 막대가 대신 나온다) */
+.tooltip { -fx-background-color: #262A35; -fx-text-fill: #FFFFFF; -fx-background-radius: 8; -fx-padding: 6 10 6 10; -fx-font-size: 12px; }
+.menu-bar { -fx-background-color: -sidebar-bg; }
+.context-menu { -fx-background-color: -line, -surface; -fx-background-insets: 0, 1; -fx-background-radius: 9, 8; }
+.menu-item:focused, .menu:hover, .menu:showing { -fx-background-color: -accent; }
+.menu-item:focused .label, .menu:hover > .label, .menu:showing > .label { -fx-text-fill: -on-accent; }
