@@ -1,0 +1,30 @@
+/* 라이트 모드 색. 글자와 배경의 대비는 ThemeContrastTest가 확인한다. */
+.root {
+    -bg: #F4F5F8;
+    -sidebar-bg: #E8EAF0;
+    -surface: #FFFFFF;
+    -hover: #EEF0F5;
+    -current: #DFE9F8;
+    -text: #16181D;
+    -text-2: #555A66;
+    -thumb: #FFFFFF;
+    -line: #DADDE5;
+    -field-line: #82879A;
+    -accent: #1F57C3;
+    -on-accent: #FFFFFF;
+    -urgent: #B4231A;
+    -urgent-bg: #FCE6E3;
+    -soon: #8A4B00;
+    -done: #1F6B34;
+    -banner-bg: #FFF1D6;
+    -shadow: #1E284626;
+    -scrim: #11182C59;
+    -c0: #0A5CBF; -c0-bg: #E2EDFB;
+    -c1: #0B6A6A; -c1-bg: #DAF0EE;
+    -c2: #7A3EB1; -c2-bg: #F0E6FA;
+    -c3: #2B6A20; -c3-bg: #E2F1DD;
+    -c4: #A8296B; -c4-bg: #FBE4EF;
+    -c5: #4A4FC4; -c5-bg: #E8E9FB;
+    -c6: #7A5025; -c6-bg: #F4EADC;
+    -c7: #1B6280; -c7-bg: #DEEEF5;
+}

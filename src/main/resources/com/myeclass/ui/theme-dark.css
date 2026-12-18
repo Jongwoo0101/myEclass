@@ -1,0 +1,30 @@
+/* 다크 모드 색. 이름은 theme-light.css와 똑같이 맞춘다. */
+.root {
+    -bg: #15161B;
+    -sidebar-bg: #1E2027;
+    -surface: #1F2129;
+    -hover: #2A2D37;
+    -current: #24385C;
+    -text: #F1F2F6;
+    -text-2: #AFB4C2;
+    -thumb: #3B404E;
+    -line: #343844;
+    -field-line: #7F8598;
+    -accent: #8DB5FF;
+    -on-accent: #0E1E3E;
+    -urgent: #FF9C92;
+    -urgent-bg: #4A2422;
+    -soon: #FFC27A;
+    -done: #84D79B;
+    -banner-bg: #40331B;
+    -shadow: #00000080;
+    -scrim: #05070D99;
+    -c0: #8CC1FF; -c0-bg: #1D3350;
+    -c1: #74D6D1; -c1-bg: #153B3C;
+    -c2: #D0A6F5; -c2-bg: #37264A;
+    -c3: #9BDB8B; -c3-bg: #233B1F;
+    -c4: #FF9FCB; -c4-bg: #482137;
+    -c5: #B3B7FF; -c5-bg: #2B2D55;
+    -c6: #E3BC95; -c6-bg: #3E2F20;
+    -c7: #8FD0EA; -c7-bg: #193743;
+}
